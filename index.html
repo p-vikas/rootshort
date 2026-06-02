@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Coach — Learn while you play</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♞</span>
+      <div>
+        <h1>Chess Coach</h1>
+        <p class="tagline">Play the computer with a coach explaining every move</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label>
+        Play as
+        <select id="colorSelect">
+          <option value="w" selected>White</option>
+          <option value="b">Black</option>
+        </select>
+      </label>
+      <label>
+        Computer
+        <select id="levelSelect">
+          <option value="1">Beginner</option>
+          <option value="2">Casual</option>
+          <option value="3" selected>Intermediate</option>
+          <option value="4">Strong</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="autoReveal" />
+        Always show coach's move
+      </label>
+      <button id="newGameBtn" class="primary">New game</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-area">
+      <div id="board" class="board" aria-label="chess board"></div>
+      <div class="board-footer">
+        <div id="statusLine" class="status">Your move.</div>
+        <div class="evalbar-wrap" title="Who the engine thinks is better">
+          <div id="evalFill" class="evalbar-fill"></div>
+          <span id="evalText" class="evalbar-text">0.0</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="coach">
+      <div class="panel computer-panel">
+        <h2>🤖 What the computer thought</h2>
+        <div id="computerThought" class="panel-body muted">
+          The computer hasn't moved yet. Make your move and I'll explain its reply.
+        </div>
+      </div>
+
+      <div class="panel think-panel">
+        <h2>🧠 How to think here</h2>
+        <ul id="thinkingPoints" class="think-list"></ul>
+      </div>
+
+      <div class="panel reco-panel">
+        <h2>💡 What you should play</h2>
+        <div id="recoBody" class="panel-body">
+          <button id="revealBtn" class="reveal">Reveal the coach's recommendation</button>
+          <div id="recoContent" class="hidden"></div>
+        </div>
+      </div>
+
+      <div class="panel moves-panel">
+        <h2>📜 Moves</h2>
+        <ol id="moveList" class="move-list"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Promotion picker -->
+  <div id="promoOverlay" class="overlay hidden">
+    <div class="promo-dialog">
+      <p>Promote to:</p>
+      <div id="promoChoices" class="promo-choices"></div>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="gameover-dialog">
+      <h2 id="gameOverTitle">Game over</h2>
+      <p id="gameOverText"></p>
+      <button id="gameOverNew" class="primary">Play again</button>
+    </div>
+  </div>
+
+  <script src="src/engine.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/coach.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
